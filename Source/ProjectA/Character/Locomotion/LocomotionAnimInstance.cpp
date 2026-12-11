@@ -43,6 +43,8 @@ void ULocomotionAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
         RotationMode = LocomotionComponent->GetRotationMode();
         Gait = LocomotionComponent->GetGait();
     }
+    
+    CachedControlRotation = OwnerCharacter->GetControlRotation();   
 }
 
 void ULocomotionAnimInstance::NativeThreadSafeUpdateAnimation(float DeltaSeconds)
@@ -63,5 +65,19 @@ void ULocomotionAnimInstance::NativeThreadSafeUpdateAnimation(float DeltaSeconds
     else
     {
         Direction = 0.0f;
+    }
+    
+    
+    if (!bIsMoving && !bIsFalling  && RotationMode == ERotationMode::Strafe)
+    {
+        
+        const double YawDifference = FRotator::NormalizeAxis(CachedControlRotation.Yaw - CachedActorRotation.Yaw);
+        bIsTurningRight = (YawDifference > 15.0f);
+        bIsTurningLeft = (YawDifference < -15.0f);
+    }
+    else
+    {
+        bIsTurningRight = false;
+        bIsTurningLeft = false;
     }
 }

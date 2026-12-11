@@ -42,6 +42,12 @@ protected:
 
 	UPROPERTY(BlueprintReadOnly, Category = "Locomotion")
 	bool bIsFalling = false;
+	
+	UPROPERTY(BlueprintReadOnly, Category = "Locomotion|TurnInPlace")
+	bool bIsTurningLeft = false;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Locomotion|TurnInPlace")
+	bool bIsTurningRight = false;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Locomotion")
 	ERotationMode RotationMode = ERotationMode::FreeRun;
@@ -54,4 +60,6 @@ private:
 	FVector CachedVelocity = FVector::ZeroVector;
 	FVector CachedAcceleration = FVector::ZeroVector;
 	FRotator CachedActorRotation = FRotator::ZeroRotator;
+	
+	FRotator CachedControlRotation = FRotator::ZeroRotator;
 };
